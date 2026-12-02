@@ -642,57 +642,6 @@ body {
     border: 2px solid #333;
 }
 
-/* === SECTION CV === */
-#cv {
-    padding: clamp(60px, 8vw, 96px) 0;
-    scroll-margin-top: 88px;
-}
-
-#cv .cv-heading { max-width: 760px; margin-right: auto; margin-left: auto; }
-#cv .cv-heading > p { max-width: 620px; margin-right: auto; margin-left: auto; line-height: 1.7; }
-
-#cv .badge-text {
-    background: #333;
-    color: white;
-    padding: 8px 20px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 0.9rem;
-}
-
-#cv .cv-card { align-items: flex-start !important; gap: clamp(22px, 4vw, 40px) !important; }
-#cv .cv-file-icon { width: 76px; height: 76px; font-size: 2.25rem; }
-#cv .cv-card-copy { flex: 1 1 0; min-width: 0; }
-#cv .cv-card-copy h3 { margin: 0 0 12px; color: #333; font-family: 'Montserrat', sans-serif; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.35; }
-#cv .cv-card-copy > p { max-width: 650px; line-height: 1.75; }
-#cv .cv-card-copy .cv-kicker { margin: 0 0 8px; color: #666; font-size: .73rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-#cv .cv-card-copy .cv-availability { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 7px 11px; border-radius: 999px; background: #f3f3f3; color: #444; font-size: .82rem; font-weight: 600; }
-#cv .cv-availability span { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #333; }
-#cv .cv-skills { padding: 0; list-style: none; }
-#cv .cv-skills .badge { padding: .5rem .7rem; border-radius: 999px; font-size: .76rem; font-weight: 600; }
-#cv .cv-actions { align-items: center; }
-#cv .cv-actions > a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-#cv .cv-actions .btn-outline-dark { border-color: #333; color: #333; }
-#cv .cv-actions .btn-outline-dark:hover { background: #333; color: #fff; }
-#cv .cv-actions .whatsapp-btn { min-height: 44px; font-size: .9rem; }
-
-[data-theme="dark"] #cv .cv-card-copy h3 { color: #f0f0f0; }
-[data-theme="dark"] #cv .cv-card-copy .cv-kicker { color: #bdbdbd; }
-[data-theme="dark"] #cv .cv-card-copy .cv-availability { background: #292929; color: #ddd !important; }
-[data-theme="dark"] #cv .cv-availability span { background: #eee; }
-[data-theme="dark"] #cv .cv-actions .btn-outline-dark { border-color: #eee; color: #eee; }
-[data-theme="dark"] #cv .cv-actions .btn-outline-dark:hover { background: #eee; color: #111; }
-
-@media (max-width: 575.98px) {
-    #cv { padding: 56px 0; }
-    #cv .cv-heading { margin-bottom: 2rem !important; text-align: left !important; }
-    #cv .cv-heading .badge-text { margin-bottom: .8rem !important; }
-    #cv .cv-card { padding: 1.25rem !important; align-items: center !important; border-radius: 18px !important; }
-    #cv .cv-file-icon { width: 64px; height: 64px; font-size: 1.9rem; }
-    #cv .cv-actions { width: 100%; gap: .65rem !important; }
-    #cv .cv-actions > a { flex: 1 1 100%; }
-}
-
 /* === SECTION EXPÉRIENCES === */
 #experience {
     padding: clamp(60px, 8vw, 96px) 0 !important;
@@ -707,7 +656,6 @@ body {
 .experience-card {
     overflow: hidden;
     border: 1px solid rgba(0, 0, 0, .08);
-    border-left: 4px solid #333;
     background: #fff;
     transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
@@ -729,12 +677,6 @@ body {
     color: #555;
     font-size: .96rem;
     line-height: 1.75;
-}
-
-.experience-card ul li {
-    margin-bottom: 9px;
-    color: #444;
-    line-height: 1.7;
 }
 
 /* Badge section */
@@ -802,9 +744,62 @@ body {
     text-underline-offset: 3px;
 }
 
-.experience-card ul li {
-    line-height: 1.8;
-    margin-bottom: 8px;
+#experience .experience-card {
+    --experience-divider: rgba(0, 0, 0, .09);
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 3.5vw, 2.5rem) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .035) !important;
+    overflow-wrap: anywhere;
+}
+
+#experience .experience-card:is(:hover, :focus-within) {
+    border-color: var(--experience-divider);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .07) !important;
+    transform: none;
+}
+
+#experience .experience-header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--experience-divider);
+    margin-bottom: 1rem !important;
+}
+
+#experience .experience-card h4 {
+    font-size: clamp(1.18rem, 2.5vw, 1.55rem);
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+#experience .experience-card > :is(p, ul) { max-width: 82ch; }
+
+#experience .experience-card ul li {
+    color: #444;
+    line-height: 1.6;
+}
+
+#experience .experience-card ul li + li { margin-top: .5rem; }
+#experience .experience-card li::marker { color: #777; }
+
+#experience .experience-stack {
+    margin-top: auto;
+    padding-top: .9rem;
+    border-top: 1px solid var(--experience-divider);
+}
+
+#experience .tech-pill {
+    border-radius: 6px;
+    background: #f7f7f7;
+}
+
+[data-theme="dark"] #experience .experience-card {
+    --experience-divider: rgba(255, 255, 255, .14);
+}
+
+[data-theme="dark"] #experience .tech-pill { background: #292929; }
+
+@media (prefers-reduced-motion: reduce) {
+    #experience .experience-card { transition: none; }
 }
 
 [data-theme="dark"] .experience-card .tech-pill {
@@ -817,7 +812,7 @@ body {
     color: #fff;
 }
 
-[data-theme="dark"] .experience-card { border-color: rgba(255,255,255,.1); border-left-color: #aaa; }
+[data-theme="dark"] .experience-card { border-color: rgba(255,255,255,.1); }
 [data-theme="dark"] .experience-card .experience-date { border-color: rgba(255,255,255,.14); background: #292929; color: #eee; }
 [data-theme="dark"] #experience .experience-card a:not(.tech-pill):not(.btn):not(.whatsapp-btn) { color: #f0f0f0; }
 
