@@ -53,6 +53,7 @@
         box-shadow: 0 20px 64px rgba(0,0,0,.2), 0 2px 8px rgba(0,0,0,.06) !important;
       }
       #chatbot-box.open { display: flex !important; transform-origin:bottom right !important; animation:chatbot-enter .42s cubic-bezier(.16,1,.3,1) both !important; }
+      #preloader ~ :is(#chatbot-btn, #chatbot-box) { display: none !important; }
       #chatbot-header { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:12px !important; padding:16px 18px !important; background:#242424 !important; color:#fff !important; }
       #chatbot-header .title { font-size:.95rem !important; font-weight:700 !important; letter-spacing:.01em !important; }
       #chatbot-header .status { margin-top:4px !important; color:rgba(255,255,255,.72) !important; font-size:.72rem !important; }

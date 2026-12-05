@@ -199,68 +199,43 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 // ============================================
-// 9. DARK MODE (CORRIGÉ)
+// 9. DARK MODE
 // ============================================
-function applyTheme(theme, persist) {
-  var html = document.documentElement;
-  var isDark = theme === 'dark';
-
-  if (isDark) {
-    html.setAttribute('data-theme', 'dark');
-  } else {
-    html.removeAttribute('data-theme');
-  }
-
-  if (persist) {
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  }
-
-  syncThemeButtons(isDark);
-}
-
-function syncThemeButtons(isDark) {
-  document.querySelectorAll('[data-theme-toggle]').forEach(function(button) {
-    button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-    button.setAttribute('title', isDark ? 'Activer le mode clair' : 'Activer le mode sombre');
-
-    var icon = button.querySelector('i');
-    if (icon) {
-      icon.className = isDark ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
-    }
-  });
-}
-
-function toggleDark() {
-  var html = document.documentElement;
-  var isDark = html.getAttribute('data-theme') === 'dark';
-  applyTheme(isDark ? 'light' : 'dark', true);
-}
-
-function initTheme() {
-  var savedTheme = localStorage.getItem('theme');
-  var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  var theme = savedTheme || (prefersDark ? 'dark' : 'light');
-  applyTheme(theme, false);
-}
-
-function bindThemeToggle() {
-  document.querySelectorAll('[data-theme-toggle]').forEach(function(button) {
-    button.addEventListener('click', function(e) {
-      e.preventDefault();
-      toggleDark();
-    });
-  });
-}
-
 document.addEventListener('DOMContentLoaded', function() {
-  initTheme();
-  bindThemeToggle();
-});
+  const button = document.querySelector('[data-theme-toggle]');
+  if (!button) return;
 
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
-  if (!localStorage.getItem('theme')) {
-    applyTheme(e.matches ? 'dark' : 'light', false);
+  const html = document.documentElement;
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  let preference;
+
+  try {
+    preference = localStorage.getItem('theme');
+  } catch (e) {}
+
+  function applyTheme(isDark) {
+    if (isDark) html.setAttribute('data-theme', 'dark');
+    else html.removeAttribute('data-theme');
+    button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    button.title = isDark ? 'Activer le mode clair' : 'Activer le mode sombre';
   }
+
+  function syncTheme() {
+    const hasPreference = preference === 'light' || preference === 'dark';
+    applyTheme(hasPreference ? preference === 'dark' : systemTheme.matches);
+  }
+
+  syncTheme();
+  systemTheme.addEventListener('change', syncTheme);
+
+  button.addEventListener('click', function() {
+    const isDark = html.getAttribute('data-theme') !== 'dark';
+    preference = isDark ? 'dark' : 'light';
+    applyTheme(isDark);
+    try {
+      localStorage.setItem('theme', preference);
+    } catch (e) {}
+  });
 });
 
 // ============================================
